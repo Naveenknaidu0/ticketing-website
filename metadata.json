@@ -1,0 +1,6 @@
+{
+  "name": "REALTIX Support Platform",
+  "description": "Premium multi-page enterprise SaaS platform for REALTIX, featuring high-availability ticketing, AI autopilots, incident outposts, and live interactive telemetry dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

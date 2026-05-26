@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Brand Palette Colors */
+  --color-brand-teal: #0D3133;
+  --color-brand-teal-light: #164347;
+  --color-brand-teal-lighter: #1F5B60;
+  --color-accent-orange: #E69F50;
+  --color-neutral-border: #E2E0DC;
+  --color-brand-sage: #73847B;
+  
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #FAFAF9;
+  --color-bg-dark: #071E1F;
+
+  /* Typography Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Custom Shadow System */
+  --shadow-realtix-light: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-realtix-medium: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --shadow-realtix-heavy: 0 20px 60px rgba(0, 0, 0, 0.08);
+
+  /* Animation Timings */
+  --transition-realtix-smooth: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-realtix-card: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Base & Utility CSS classes for REALTIX Foundation */
+@layer utilities {
+  /* Typography Classes exactly matching design specs */
+  .realtix-hero-heading {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-brand-teal);
+    max-width: 720px;
+  }
+
+  .realtix-main-heading {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 44px;
+    line-height: 1.1;
+    color: var(--color-brand-teal);
+  }
+
+  .realtix-section-heading {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--color-brand-teal);
+  }
+
+  .realtix-subheading {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--color-brand-sage);
+  }
+
+  .realtix-body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-brand-sage);
+  }
+
+  .realtix-label {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Button System Classes */
+  .realtix-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-accent-orange);
+    color: #FFFFFF;
+    height: 52px;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0;
+    transition: var(--transition-realtix-smooth);
+    cursor: pointer;
+    box-shadow: var(--shadow-realtix-light);
+  }
+
+  .realtix-btn-primary:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-realtix-medium);
+  }
+
+  .realtix-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--color-brand-teal);
+    background-color: transparent;
+    color: var(--color-brand-teal);
+    height: 52px;
+    padding: 16px 28px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 15px;
+    transition: var(--transition-realtix-smooth);
+    cursor: pointer;
+  }
+
+  .realtix-btn-secondary:hover {
+    background-color: var(--color-brand-teal);
+    color: #FFFFFF;
+    transform: scale(1.03);
+  }
+
+  /* Card System Classes */
+  .realtix-card {
+    background-color: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    border: 1px solid rgba(226, 224, 220, 0.6);
+    box-shadow: var(--shadow-realtix-medium);
+    padding: 28px;
+    transition: var(--transition-realtix-card);
+  }
+
+  .realtix-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Dark Variant Card Styles */
+  .realtix-card-dark {
+    background-color: rgba(7, 30, 31, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 18px;
+    border: 1px solid rgba(31, 91, 96, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 28px;
+    transition: var(--transition-realtix-card);
+  }
+
+  .realtix-card-dark:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Grid Texture and Overlay styles */
+  .realtix-grid-texture {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(226, 224, 220, 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(226, 224, 220, 0.45) 1px, transparent 1px);
+    opacity: 0.12;
+  }
+
+  /* Polished Background System */
+  .realtix-bg-system-polished {
+    background-color: #FFFFFF;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(13, 49, 51, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(230, 159, 80, 0.05) 0%, transparent 40%);
+  }
+
+  /* Polished Badge element style */
+  .realtix-badge-polished {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(230, 159, 80, 0.1);
+    color: var(--color-accent-orange);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(230, 159, 80, 0.15);
+  }
+
+  .realtix-grid-texture-dark {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  /* Custom Premium Keyframe Utility classes */
+  .animate-fade-up {
+    animation: realtixFadeUp 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-float-slow {
+    animation: realtixFloatSlow 6s ease-in-out infinite;
+  }
+
+  .animate-float-slower {
+    animation: realtixFloatSlower 8s ease-in-out infinite;
+  }
+
+  .animate-float-medium {
+    animation: realtixFloatMedium 5s ease-in-out infinite;
+  }
+}
+
+@keyframes realtixFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes realtixFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes realtixFloatSlower {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(-0.5deg);
+  }
+}
+
+@keyframes realtixFloatMedium {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.2deg);
+  }
+}
+
+/* Custom scrollbar matching premium SaaS look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAFAF9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #73847B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0D3133;
+}
